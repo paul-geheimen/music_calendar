@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя Песня Дня</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-music"></i> Моя Песня Дня</h1>
+            <p class="subtitle">Записывайте свою любимую песню для каждого дня</p>
+        </header>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                        <h2 id="current-month"></h2>
+                        <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar" id="calendar">
+                        <!-- Календарь будет сгенерирован JavaScript -->
+                    </div>
+                </div>
+
+                <div class="selected-day-info">
+                    <h3><i class="far fa-calendar-check"></i> Выбранный день</h3>
+                    <p id="selected-date-display">Не выбран</p>
+                    <div id="day-track-display">
+                        <p>Песня не выбрана</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="search-section">
+                    <h3><i class="fas fa-search"></i> Поиск песни</h3>
+                    <div class="search-container">
+                        <input type="text" id="search-input" placeholder="Введите название песни или исполнителя...">
+                        <button id="search-btn"><i class="fas fa-search"></i> Найти</button>
+                    </div>
+                    <div class="search-options">
+                        <button id="spotify-search" class="platform-btn active">
+                            <i class="fab fa-spotify"></i> Spotify
+                        </button>
+                        <button id="youtube-search" class="platform-btn">
+                            <i class="fab fa-youtube"></i> YouTube
+                        </button>
+                        <button id="manual-entry" class="platform-btn">
+                            <i class="fas fa-keyboard"></i> Вручную
+                        </button>
+                    </div>
+                </div>
+
+                <div class="search-results" id="search-results">
+                    <p class="placeholder-text">Начните поиск, чтобы найти песни...</p>
+                </div>
+
+                <div class="manual-entry-form" id="manual-form" style="display: none;">
+                    <h3><i class="fas fa-edit"></i> Добавить песню вручную</h3>
+                    <div class="form-group">
+                        <label for="track-name">Название песни</label>
+                        <input type="text" id="track-name" placeholder="Название песни">
+                    </div>
+                    <div class="form-group">
+                        <label for="artist-name">Исполнитель</label>
+                        <input type="text" id="artist-name" placeholder="Исполнитель">
+                    </div>
+                    <div class="form-group">
+                        <label for="album-name">Альбом (необязательно)</label>
+                        <input type="text" id="album-name" placeholder="Альбом">
+                    </div>
+                    <div class="form-group">
+                        <label for="track-image">URL обложки (необязательно)</label>
+                        <input type="text" id="track-image" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <button id="save-manual-btn" class="save-btn">
+                        <i class="fas fa-save"></i> Сохранить песню
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="recent-tracks">
+            <h3><i class="fas fa-history"></i> Недавно добавленные песни</h3>
+            <div id="recent-tracks-list">
+                <!-- Недавние треки будут загружены здесь -->
+            </div>
+        </div>
+
+        <footer>
+            <p>Сайт для записи "Песни дня" | Данные сохраняются в вашем браузере</p>
+        </footer>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <!-- Модальное окно для предпросмотра -->
+    <div id="preview-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="preview-content"></div>
+            <button id="confirm-save" class="save-btn">Сохранить для выбранного дня</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
